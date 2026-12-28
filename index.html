@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fracture — Break the Glass</title>
+<meta name="claude:search" content="A dark, glassmorphism landing page for a fictional design studio. A frosted glass pane covers the screen; clicking or tapping it makes cracks spread from the impact point, then the glass shatters into falling shards with a breaking sound. The glass cards and project tiles lower down can be shattered too, and they rebuild themselves. Similar to a shatter or broken-glass interactive effect.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07080f;--ink:#eef2ff;--mute:#9aa4c7;--cyan:#5ef2ff;--violet:#8b5cff;--pink:#ff5ea8;--line:rgba(255,255,255,.18)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:400 1.05rem/1.6 "DM Sans",system-ui,sans-serif;overflow-x:hidden}
+body.locked{overflow:hidden}
+h1,h2,h3{font-family:Syne,"DM Sans",sans-serif;line-height:1.02;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+.pane{position:relative;border-radius:16px;background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.03));border:1px solid var(--line);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);box-shadow:0 24px 50px -22px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.3);transition:transform .3s,backdrop-filter .4s;cursor:crosshair}
+.pane:hover{transform:translateY(-4px)}
+.cracking{-webkit-backdrop-filter:blur(3px) saturate(1.2)!important;backdrop-filter:blur(3px) saturate(1.2)!important}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="locked">
+
+<style>
+nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:70;width:min(1120px,100% - 24px);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 20px;border-radius:999px;background:rgba(12,14,28,.55);border:1px solid var(--line);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.logo{font:800 1.15rem Syne,sans-serif;letter-spacing:-.01em;display:flex;align-items:center;gap:9px}
+.logo i{width:18px;height:18px;background:conic-gradient(from 40deg,var(--cyan),var(--violet),var(--pink),var(--cyan));clip-path:polygon(50% 0,100% 40%,78% 100%,22% 100%,0 40%)}
+.links{display:flex;gap:26px;font-size:.92rem;color:var(--mute)}
+.links a:hover{color:var(--ink)}
+.tools{display:flex;gap:8px}
+.btn{font:500 .88rem "DM Sans",sans-serif;color:var(--ink);cursor:pointer;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.07);transition:background .2s,transform .2s}
+.btn:hover{background:rgba(255,255,255,.16)}
+.btn:active{transform:scale(.96)}
+.btn.main{background:linear-gradient(120deg,var(--violet),var(--pink));border-color:transparent;font-weight:700}
+@media(max-width:760px){.links{display:none}nav{padding-left:16px}}
+</style>
+<nav>
+  <a class="logo" href="#top"><i></i>Fracture</a>
+  <div class="links"><a href="#services">Services</a><a href="#work">Work</a><a href="#contact">Contact</a></div>
+  <div class="tools">
+    <button class="btn" id="snd" aria-pressed="true">Sound on</button>
+    <button class="btn main" id="rebuild">Rebuild glass</button>
+  </div>
+</nav>
+
+<style>
+#top{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:120px 0 80px}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.75;animation:drift 18s ease-in-out infinite alternate}
+.b1{width:46vmax;height:46vmax;left:-12vmax;top:-10vmax;background:radial-gradient(circle,var(--violet),transparent 65%)}
+.b2{width:40vmax;height:40vmax;right:-10vmax;top:8vmax;background:radial-gradient(circle,var(--cyan),transparent 62%);animation-delay:-6s}
+.b3{width:36vmax;height:36vmax;left:25vw;bottom:-18vmax;background:radial-gradient(circle,var(--pink),transparent 62%);animation-delay:-11s}
+@keyframes drift{to{transform:translate(6vmax,4vmax) scale(1.12)}}
+#top .wrap{position:relative;z-index:2}
+.eyebrow{display:inline-block;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);margin-bottom:22px}
+h1{font-size:clamp(3rem,10vw,8rem);font-weight:800;max-width:11ch}
+h1 em{font-style:normal;background:linear-gradient(100deg,var(--cyan),var(--violet) 55%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{max-width:46ch;margin:26px 0 34px;color:#c3cbea;font-size:clamp(1.02rem,1.6vw,1.25rem)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.cta .btn{padding:14px 26px;font-size:1rem}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:54px}
+.stat{padding:16px 22px;min-width:150px}
+.stat b{display:block;font:800 1.8rem Syne,sans-serif}
+.stat span{font-size:.82rem;color:var(--mute)}
+.tag{font-size:.72rem;color:var(--mute);margin-top:10px;width:100%}
+#glass{position:fixed;inset:0;z-index:50;cursor:crosshair;display:flex;align-items:flex-end;justify-content:center;padding-bottom:12vh;background:linear-gradient(115deg,rgba(255,255,255,.16),rgba(255,255,255,.03) 40%,rgba(255,255,255,.12) 60%,rgba(255,255,255,.02));-webkit-backdrop-filter:blur(10px) saturate(1.35);backdrop-filter:blur(10px) saturate(1.35);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),inset 0 0 140px rgba(160,200,255,.14);transition:backdrop-filter .45s,opacity .6s;outline:none}
+#glass::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.16) 38%,transparent 44%,transparent 58%,rgba(255,255,255,.09) 62%,transparent 66%)}
+.hint{position:relative;display:flex;align-items:center;gap:12px;padding:14px 24px;border-radius:999px;background:rgba(10,12,24,.55);border:1px solid rgba(255,255,255,.3);font-weight:500;letter-spacing:.02em;animation:pulse 2.4s ease-in-out infinite}
+.hint svg{flex:none}
+@keyframes pulse{50%{transform:scale(1.04);box-shadow:0 0 0 10px rgba(255,255,255,.06)}}
+</style>
+<header id="top">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="wrap">
+    <span class="eyebrow">Digital design studio</span>
+    <h1>Break through the <em>glass.</em></h1>
+    <p class="lede">We design and build sharp, memorable websites. Interfaces with depth, light and a little bit of danger.</p>
+    <div class="cta"><a class="btn main" href="#services">Explore services</a><a class="btn" href="#work">See the work</a></div>
+    <div class="stats">
+      <div class="pane stat"><b>48+</b><span>sites launched</span></div>
+      <div class="pane stat"><b>12</b><span>countries served</span></div>
+      <div class="pane stat"><b>0</b><span>boring layouts</span></div>
+      <p class="tag">Demo content: replace the names and numbers with your own.</p>
+    </div>
+  </div>
+</header>
+<div id="glass" role="button" tabindex="0" aria-label="Break the glass to enter the site">
+  <div class="hint"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg>Click or tap anywhere to break the glass</div>
+</div>
+
+<style>
+section{padding:100px 0}
+.head{max-width:640px;margin-bottom:46px}
+.head h2{font-size:clamp(2.2rem,5.5vw,4rem)}
+.head p{color:var(--mute);margin-top:14px}
+.nudge{display:inline-block;margin-top:16px;font-size:.82rem;color:var(--cyan);letter-spacing:.06em}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.card{padding:30px 28px 34px;min-height:260px}
+.card .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.1);border:1px solid var(--line);margin-bottom:46px}
+.card h3{font-size:1.6rem;margin-bottom:10px}
+.card p{color:#b6bfe0;font-size:.98rem}
+</style>
+<section id="services">
+  <div class="wrap">
+    <div class="head rv">
+      <h2>Crafted with clarity. Built to be noticed.</h2>
+      <p>Three things we do, end to end.</p>
+      <span class="nudge">↯ Psst: these cards break too. Give one a click.</span>
+    </div>
+    <div class="grid3 rv">
+      <article class="pane card" data-tint="150,170,255">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5ef2ff" stroke-width="1.8" stroke-linejoin="round"><path d="M3 4h18v12H3zM8 20h8M12 16v4"/></svg></div>
+        <h3>Interface design</h3><p>Layouts, type and colour systems that feel premium on every screen size.</p>
+      </article>
+      <article class="pane card" data-tint="190,150,255">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8b5cff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></div>
+        <h3>Web development</h3><p>Fast, accessible, hand-written front ends, from landing pages to full sites.</p>
+      </article>
+      <article class="pane card" data-tint="255,150,200">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ff5ea8" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7zM12 12l9-5M12 12v10M12 12L3 7"/></svg></div>
+        <h3>Motion &amp; 3D</h3><p>Scroll effects, hero animations and interactions that people remember.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+.tiles{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+.tile{min-height:260px;padding:24px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;border:0}
+.tile::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--g);opacity:.9}
+.tile::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(160deg,rgba(255,255,255,.28),transparent 45%,rgba(0,0,0,.35));pointer-events:none}
+.tile>*{position:relative;z-index:1}
+.tile small{letter-spacing:.14em;text-transform:uppercase;font-size:.72rem;opacity:.85}
+.tile h3{font-size:1.7rem;margin-top:4px}
+.t1{grid-column:span 7;min-height:340px;--g:linear-gradient(135deg,#ff5ea8,#8b5cff)}
+.t2{grid-column:span 5;--g:linear-gradient(135deg,#5ef2ff,#2b5cff)}
+.t3{grid-column:span 5;--g:linear-gradient(135deg,#ffb86b,#ff5ea8)}
+.t4{grid-column:span 7;min-height:300px;--g:linear-gradient(135deg,#7cffb2,#2bb3ff)}
+@media(max-width:760px){.tiles>*{grid-column:span 12!important}}
+</style>
+<section id="work">
+  <div class="wrap">
+    <div class="head rv"><h2>Selected work</h2><p>Sample project tiles. Swap in your real case studies.</p></div>
+    <div class="tiles rv">
+      <article class="pane tile t1" data-tint="190,100,220"><small>Brand site</small><h3>Aurora Skincare</h3></article>
+      <article class="pane tile t2" data-tint="70,150,255"><small>Web app</small><h3>Tidal Analytics</h3></article>
+      <article class="pane tile t3" data-tint="255,150,130"><small>E-commerce</small><h3>Ember Coffee Co.</h3></article>
+      <article class="pane tile t4" data-tint="90,220,210"><small>Portfolio</small><h3>Nova Architects</h3></article>
+    </div>
+  </div>
+</section>
+
+<style>
+#contact{padding-bottom:70px}
+.panel{padding:clamp(34px,7vw,80px);text-align:center;overflow:hidden;cursor:default}
+.panel:hover{transform:none}
+.panel h2{font-size:clamp(2.2rem,6vw,4.4rem);max-width:16ch;margin:0 auto 18px}
+.panel p{color:#bcc5e6;max-width:44ch;margin:0 auto 30px}
+.mail{display:inline-block;margin-bottom:24px;font:700 1.15rem Syne,sans-serif;color:var(--cyan)}
+footer{padding:30px 0 50px;color:var(--mute);font-size:.88rem;text-align:center}
+</style>
+<section id="contact">
+  <div class="wrap">
+    <div class="pane panel rv">
+      <h2>Ready to shatter expectations?</h2>
+      <p>Tell us about your project and we'll reply within two working days.</p>
+      <div class="mail">hello@fracture.example</div><br>
+      <button class="btn main" id="copy" style="padding:14px 28px;font-size:1rem">Copy email address</button>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap">© 2026 Fracture Studio · Demo page · Handle with care</div></footer>
+
+<canvas id="fx" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:100"></canvas>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const cv=$('fx'),cx=cv.getContext('2d'),glass=$('glass');
+const rand=(a,b)=>a+Math.random()*(b-a);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W,H,DPR;
+function size(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR}
+size();addEventListener('resize',size);
+
+/* ---- geometry ---- */
+function clipPoly(poly,r){
+  const E=[
+    [p=>p.x>=r.l,(a,b)=>{const t=(r.l-a.x)/(b.x-a.x);return{x:r.l,y:a.y+t*(b.y-a.y)}}],
+    [p=>p.x<=r.r,(a,b)=>{const t=(r.r-a.x)/(b.x-a.x);return{x:r.r,y:a.y+t*(b.y-a.y)}}],
+    [p=>p.y>=r.t,(a,b)=>{const t=(r.t-a.y)/(b.y-a.y);return{x:a.x+t*(b.x-a.x),y:r.t}}],
+    [p=>p.y<=r.b,(a,b)=>{const t=(r.b-a.y)/(b.y-a.y);return{x:a.x+t*(b.x-a.x),y:r.b}}]];
+  for(const[inside,inter]of E){
+    const out=[];
+    for(let i=0;i<poly.length;i++){
+      const a=poly[i],b=poly[(i+1)%poly.length],ia=inside(a),ib=inside(b);
+      if(ia)out.push(a);
+      if(ia!==ib)out.push(inter(a,b));
+    }
+    poly=out;if(!poly.length)break;
+  }
+  return poly;
+}
+const area=p=>{let s=0;for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length];s+=a.x*b.y-b.x*a.y}return Math.abs(s)/2};
+
+function build(r,px,py){
+  const n=Math.round(rand(15,21)),off=rand(0,6.28),ang=[];
+  for(let i=0;i<n;i++)ang.push(off+(i+rand(-.33,.33))*6.2832/n);
+  ang.sort((a,b)=>a-b);
+  const maxD=Math.max(Math.hypot(px-r.l,py-r.t),Math.hypot(px-r.r,py-r.t),Math.hypot(px-r.l,py-r.b),Math.hypot(px-r.r,py-r.b))*1.25;
+  const rings=[];let rad=rand(18,30);
+  for(;;){rings.push(rad);if(rad>maxD)break;rad*=rand(1.45,1.8)}
+  const P=rings.map(R=>ang.map(a=>{const t=a+rand(-.03,.03),q=R*rand(.9,1.1);return{x:px+Math.cos(t)*q,y:py+Math.sin(t)*q}}));
+  const polys=[];
+  for(let k=0;k<rings.length;k++)for(let i=0;i<n;i++){
+    const j=(i+1)%n;
+    polys.push(k?[P[k-1][i],P[k][i],P[k][j],P[k-1][j]]:[{x:px,y:py},P[0][i],P[0][j]]);
+  }
+  const shards=polys.map(p=>clipPoly(p,r)).filter(p=>p.length>2&&area(p)>30);
+  return{n,rings,P,shards,maxD:rings[rings.length-1]};
+}
+
+/* ---- sound ---- */
+let AC,sfx=true;
+function sound(){
+  if(!sfx)return;
+  try{
+    AC=AC||new(window.AudioContext||window.webkitAudioContext)();
+    if(AC.state==='suspended')AC.resume();
+    const t=AC.currentTime,len=AC.sampleRate,buf=AC.createBuffer(1,len,AC.sampleRate),d=buf.getChannelData(0);
+    for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3);
+    const s=AC.createBufferSource(),hp=AC.createBiquadFilter(),g=AC.createGain();
+    s.buffer=buf;hp.type='highpass';hp.frequency.value=2200;g.gain.value=.55;
+    s.connect(hp);hp.connect(g);g.connect(AC.destination);s.start(t);
+    for(let i=0;i<16;i++){
+      const o=AC.createOscillator(),q=AC.createGain(),st=t+.06+Math.random()*.9;
+      o.type='sine';o.frequency.value=2200+Math.random()*4600;
+      q.gain.setValueAtTime(0,st);q.gain.linearRampToValueAtTime(.06,st+.003);q.gain.exponentialRampToValueAtTime(.0001,st+.13);
+      o.connect(q);q.connect(AC.destination);o.start(st);o.stop(st+.16);
+    }
+  }catch(e){}
+}
+
+/* ---- animation ---- */
+const CR=520,G=2000;
+let jobs=[],raf=0;
+
+function drawCracks(j,p){
+  const{r,g,x,y}=j,reach=p*g.maxD;
+  cx.save();cx.beginPath();cx.rect(r.l,r.t,r.r-r.l,r.b-r.t);cx.clip();
+  cx.lineCap='round';cx.lineJoin='round';
+  cx.shadowColor='rgba(170,215,255,.9)';cx.shadowBlur=6;
+  cx.strokeStyle='rgba(255,255,255,.9)';cx.lineWidth=1.3;cx.beginPath();
+  for(let i=0;i<g.n;i++){
+    cx.moveTo(x,y);
+    for(let k=0;k<g.rings.length;k++){
+      const pt=g.P[k][i];
+      if(g.rings[k]>reach){
+        const prev=k?g.rings[k-1]:0,f=Math.max(0,(reach-prev)/(g.rings[k]-prev)),a=k?g.P[k-1][i]:{x,y};
+        cx.lineTo(a.x+(pt.x-a.x)*f,a.y+(pt.y-a.y)*f);break;
+      }
+      cx.lineTo(pt.x,pt.y);
+    }
+  }
+  cx.stroke();
+  cx.strokeStyle='rgba(255,255,255,.6)';cx.lineWidth=1;cx.beginPath();
+  for(let k=0;k<g.rings.length;k++){
+    if(g.rings[k]>reach)break;
+    g.P[k].forEach((pt,i)=>i?cx.lineTo(pt.x,pt.y):cx.moveTo(pt.x,pt.y));cx.closePath();
+  }
+  cx.stroke();cx.restore();
+}
+function flash(j,e){
+  if(e>180)return;
+  const a=(1-e/180)*.75,gr=cx.createRadialGradient(j.x,j.y,0,j.x,j.y,170);
+  gr.addColorStop(0,`rgba(255,255,255,${a})`);gr.addColorStop(1,'rgba(255,255,255,0)');
+  cx.fillStyle=gr;cx.fillRect(j.x-170,j.y-170,340,340);
+}
+function initShards(j){
+  j.shards=j.g.shards.map(pts=>{
+    let sx=0,sy=0;pts.forEach(p=>{sx+=p.x;sy+=p.y});
+    const c={x:sx/pts.length,y:sy/pts.length},dx=c.x-j.x,dy=c.y-j.y,d=Math.hypot(dx,dy)||1;
+    const sp=rand(60,260)/(1+d/300),t=j.tint;
+    return{pts,cx:c.x,cy:c.y,ox:0,oy:0,rot:0,life:0,
+      delay:d/1500+rand(0,.06),
+      vx:dx/d*sp+rand(-25,25),
+      vy:dy/d*sp*.6-rand(0,160)/(1+d/400),
+      vr:rand(-2.5,2.5)*(1+60/(d+30)),
+      hi:Math.floor(rand(0,pts.length)),
+      fill:t?`rgba(${t},${rand(.28,.55).toFixed(2)})`:`rgba(${200+rand(0,40)|0},${225+rand(0,25)|0},255,${rand(.08,.2).toFixed(2)})`};
+  });
+}
+function drawShard(s,al){
+  cx.save();cx.globalAlpha=al;cx.translate(s.cx+s.ox,s.cy+s.oy);cx.rotate(s.rot);
+  cx.beginPath();
+  s.pts.forEach((p,i)=>{const X=p.x-s.cx,Y=p.y-s.cy;i?cx.lineTo(X,Y):cx.moveTo(X,Y)});
+  cx.closePath();cx.fillStyle=s.fill;cx.fill();
+  cx.strokeStyle='rgba(255,255,255,.5)';cx.lineWidth=1;cx.stroke();
+  const a=s.pts[s.hi],b=s.pts[(s.hi+1)%s.pts.length];
+  cx.beginPath();cx.moveTo(a.x-s.cx,a.y-s.cy);cx.lineTo(b.x-s.cx,b.y-s.cy);
+  cx.strokeStyle='rgba(255,255,255,.95)';cx.lineWidth=2;cx.stroke();
+  cx.restore();
+}
+function step(j,now){
+  const e=now-j.t0;
+  if(!j.broke){
+    if(e<CR){
+      drawCracks(j,1-Math.pow(1-e/CR,3));flash(j,e);
+      j.el.style.translate=`${rand(-2,2)}px ${rand(-2,2)}px`;
+      return;
+    }
+    j.broke=true;j.t1=now;j.last=now;
+    j.el.style.visibility='hidden';j.el.style.translate='';j.el.classList.remove('cracking');
+    if(j.opts.onBreak)j.opts.onBreak();
+    initShards(j);
+  }
+  const dt=Math.min((now-j.last)/1000,.05),since=(now-j.t1)/1000;j.last=now;
+  let alive=0;
+  for(const s of j.shards){
+    if(since>=s.delay){s.vy+=G*dt;s.ox+=s.vx*dt;s.oy+=s.vy*dt;s.rot+=s.vr*dt;s.life+=dt}
+    const al=1-Math.min(1,Math.max(0,(s.life-.7)/.9));
+    if(al>0&&s.cy+s.oy<H+200){alive++;drawShard(s,al)}
+  }
+  if(!alive){
+    j.done=true;
+    if(j.opts.restore)setTimeout(()=>restore(j.el),500);
+  }
+}
+function loop(now){
+  cx.setTransform(DPR,0,0,DPR,0,0);cx.clearRect(0,0,W,H);
+  jobs.forEach(j=>step(j,now));
+  jobs=jobs.filter(j=>!j.done);
+  raf=jobs.length?requestAnimationFrame(loop):0;
+  if(!raf){cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height)}
+}
+function restore(el){
+  el.style.visibility='';el._b=0;
+  el.animate([{opacity:0,scale:.96},{opacity:1,scale:1}],{duration:550,easing:'ease-out'});
+}
+function shatter(el,x,y,opts={}){
+  if(el._b)return;el._b=1;
+  if(reduce){
+    if(opts.onBreak){el.animate([{opacity:1},{opacity:0}],{duration:300}).onfinish=()=>{el.style.visibility='hidden';opts.onBreak()}}
+    else el._b=0;
+    return;
+  }
+  const b=el.getBoundingClientRect();
+  const r={l:Math.max(b.left,0),t:Math.max(b.top,0),r:Math.min(b.right,W),b:Math.min(b.bottom,H)};
+  if(r.r-r.l<20||r.b-r.t<20){el._b=0;return}
+  x=Math.min(Math.max(x,r.l),r.r);y=Math.min(Math.max(y,r.t),r.b);
+  sound();el.classList.add('cracking');
+  jobs.push({el,r,x,y,g:build(r,x,y),t0:performance.now(),opts,tint:el.dataset.tint});
+  if(!raf)raf=requestAnimationFrame(loop);
+}
+
+/* ---- wiring ---- */
+const unlock=()=>document.body.classList.remove('locked');
+glass.addEventListener('pointerdown',e=>shatter(glass,e.clientX,e.clientY,{onBreak:unlock}));
+glass.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();shatter(glass,W/2,H/2,{onBreak:unlock})}});
+document.querySelectorAll('.pane:not(.panel)').forEach(el=>el.addEventListener('click',e=>shatter(el,e.clientX,e.clientY,{restore:true})));
+$('rebuild').onclick=()=>{
+  scrollTo({top:0});
+  glass.style.visibility='visible';glass.style.translate='';glass.classList.remove('cracking');glass._b=0;
+  document.body.classList.add('locked');
+  glass.animate([{opacity:0},{opacity:1}],{duration:700});
+};
+$('snd').onclick=e=>{sfx=!sfx;e.target.textContent=sfx?'Sound on':'Sound off';e.target.setAttribute('aria-pressed',sfx)};
+$('copy').onclick=e=>{
+  const b=e.target;
+  const done=t=>{b.textContent=t;setTimeout(()=>b.textContent='Copy email address',1800)};
+  try{navigator.clipboard.writeText('hello@fracture.example').then(()=>done('Copied!'),()=>done('Select the address above'))}catch(_){done('Select the address above')}
+};
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+})();
+</script>
+</body>
+</html>
